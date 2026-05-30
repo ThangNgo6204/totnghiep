@@ -208,7 +208,7 @@ tham dự buổi lễ tốt nghiệp của tôi.
 Sự hiện diện của bạn là niềm vui và vinh dự lớn đối với tôi.
 </p>
 
-<div class="info">
+<div class="info" id="eventTime">
 📅 09:30 - 20/06/2026
 <br><br>
 📍 Hội trường lớn - Trường Đại học Tài Nguyên và Môi Trường
@@ -290,7 +290,11 @@ fireworks.start();
 // Get recipient name from URL parameter
 const urlParams = new URLSearchParams(window.location.search);
 const recipientName = urlParams.get('name') || 'NGUYỄN VĂN A';
+const eventTime = urlParams.get('time') || '09:30';
 document.getElementById('recipientName').textContent = recipientName;
+
+// Update event time display
+document.getElementById('eventTime').innerHTML = `📅 ${eventTime} - 20/06/2026<br><br>📍 Hội trường lớn - Trường Đại học Tài Nguyên và Môi Trường`;
 
 // Autoplay music when page loads
 window.addEventListener('load', function() {
@@ -300,7 +304,11 @@ window.addEventListener('load', function() {
     });
 });
 
-const targetDate = new Date("June 20, 2026 09:30:00").getTime();
+// Parse time from URL parameter and create target date
+const timeParts = eventTime.split(':');
+const hours = parseInt(timeParts[0]) || 9;
+const minutes = parseInt(timeParts[1]) || 30;
+const targetDate = new Date("June 20, 2026 " + hours + ":" + minutes + ":00").getTime();
 
 setInterval(()=>{
 
